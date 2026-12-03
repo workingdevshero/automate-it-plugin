@@ -1,0 +1,24 @@
+{
+  "name": "automate-it",
+  "displayName": "Automate It",
+  "version": "0.1.0",
+  "description": "Draft social posts from a conversation, send them to your Automate It review queue, and approve, schedule or reject what is waiting there.",
+  "author": {
+    "name": "Working Dev's Hero LLC",
+    "url": "https://automate.it.com"
+  },
+  "homepage": "https://automate.it.com",
+  "repository": "https://github.com/workingdevshero/automate-it-plugin",
+  "license": "MIT",
+  "keywords": [
+    "social-media",
+    "content",
+    "scheduling",
+    "publishing",
+    "review"
+  ],
+  "documentationUrl": "https://docs.automate.it.com",
+  "supportUrl": "https://automate.it.com/contact",
+  "privacyPolicyUrl": "https://automate.it.com/privacy",
+  "termsOfServiceUrl": "https://automate.it.com/terms"
+}

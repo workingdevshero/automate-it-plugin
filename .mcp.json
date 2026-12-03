@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "automate-it": {
+      "type": "http",
+      "url": "https://api.automate.it.com/mcp"
+    }
+  }
+}
