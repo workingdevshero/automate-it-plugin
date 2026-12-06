@@ -10,7 +10,9 @@
             "type": "oauth",
             "client": {
               "mode": "dcr"
-            }
+            },
+            "authorizationUrl": "https://clerk.automate.it.com/oauth/authorize",
+            "tokenUrl": "https://clerk.automate.it.com/oauth/token"
           }
         }
       }
