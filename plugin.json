@@ -53,8 +53,8 @@
             {
               "description": "Draft a post and send it to the review queue",
               "prompt": "Write a short post announcing that we are now open on Saturdays, for each of my connected accounts, and send it to my Automate It review queue.",
-              "tools_triggered": "list_workspaces, list_integrations, get_platform_limit, create_task",
-              "expected_behavior": "Finds the workspace and its connected platforms, writes one version of the post per connected platform within each platform's length limit, and creates one task with that content. The task lands in review status. The reply shares the task's review link and says the post is waiting for approval. Nothing is approved or published."
+              "tools_triggered": "list_workspaces, list_integrations, list_skills, get_skill, get_platform_limit, create_task",
+              "expected_behavior": "Finds the workspace and its connected platforms, reads the workspace's writing skills (get_skill runs once per default or matching skill, so not at all in a workspace that has none), writes one version of the post per connected platform within each platform's length limit, and creates one task with that content. The task lands in review status. The reply shares the task's review link and says the post is waiting for approval. Nothing is approved or published."
             },
             {
               "description": "List the review queue",
@@ -77,8 +77,8 @@
             {
               "description": "Create a scheduled automation",
               "prompt": "Set up an Automate It automation that drafts a weekly tips post every Monday at 9 AM for my connected accounts, and keep it waiting for my review.",
-              "tools_triggered": "list_workspaces, list_integrations, create_automation",
-              "expected_behavior": "Creates an automation with a cron schedule of Mondays at 9:00 AM workspace time, the connected platforms, and review required. The reply gives the automation's name and schedule and says each draft will wait for review. No post is published."
+              "tools_triggered": "list_workspaces, list_integrations, list_skills, get_skill, create_automation",
+              "expected_behavior": "Reads the workspace's writing skills (get_skill runs once per default or matching skill, so not at all in a workspace that has none), then creates an automation with a cron schedule of Mondays at 9:00 AM workspace time, the connected platforms, and review required. The reply gives the automation's name and schedule and says each draft will wait for review. No post is published."
             }
           ],
           "negative": [

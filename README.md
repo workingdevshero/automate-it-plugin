@@ -25,9 +25,11 @@ In Claude Code you can also run the skills by name: `/automate-it:post` and `/au
 
 ## Setup
 
+The steps are the same in Claude and ChatGPT. [ChatGPT](#chatgpt) below lists the files each client reads.
+
 1. Install the plugin.
-2. The first time Claude uses an Automate It tool, sign in with your Automate It account. The connector uses OAuth, so there is no API key to copy.
-3. Connect the accounts you publish to in Automate It. Claude can only post to platforms the workspace has connected.
+2. The first time Claude or ChatGPT uses an Automate It tool, sign in with your Automate It account. The connector uses OAuth, so there is no API key to copy.
+3. Connect the accounts you publish to in Automate It. The assistant can only post to platforms the workspace has connected.
 
 You need an Automate It account. New accounts start with a 7-day Free Trial.
 
@@ -39,11 +41,11 @@ claude --plugin-dir ./automate-it-plugin
 
 ## What the plugin runs and sends
 
-The plugin contains no scripts, hooks or executables. Its files are two manifests (one for Claude, one for ChatGPT), two connector entries pointing at the same server, an icon, this README, a license and three skill files.
+The plugin contains no scripts, hooks or executables. Its files are two manifests (one for Claude, one for ChatGPT), two connector entries pointing at the same server, an icon (one copy per client), this README, a license and three skill files.
 
-The connector sends requests to `https://api.automate.it.com/mcp`, signed in as you. Claude can do what your workspace role allows: read tasks, content, files and connected platforms, create and edit tasks and content, and approve, schedule and publish when your role permits it. The skills tell Claude to approve, schedule or publish only when you ask.
+The connector sends requests to `https://api.automate.it.com/mcp`, signed in as you. Claude or ChatGPT can do what your workspace role allows: read tasks, content, files and connected platforms, create and edit tasks and content, and approve, schedule and publish when your role permits it. The skills tell the assistant to approve, schedule or publish only when you ask.
 
-Text you ask Claude to post is sent to Automate It as task content. When you attach a file, Claude uploads it to your workspace's storage through an upload link that Automate It issues.
+Text you ask Claude or ChatGPT to post is sent to Automate It as task content. When you attach a file, the assistant uploads it to your workspace's storage through an upload link that Automate It issues.
 
 ## ChatGPT
 
@@ -56,6 +58,38 @@ The same three skills and the same connector make up the ChatGPT plugin. ChatGPT
 | `skills/` | Both |
 
 The ChatGPT connector signs in with OAuth through dynamic client registration, so the package holds no client ID or secret.
+
+### Keeping the manifests in sync
+
+`plugin.json` and `.claude-plugin/plugin.json` both carry the version, description, author, homepage, repository, license, keywords and the support, privacy and terms URLs. Change them in both files in the same commit. This prints any shared field that differs:
+
+```sh
+jq -n --slurpfile o plugin.json --slurpfile c .claude-plugin/plugin.json '
+  ($o[0]) as $o | ($c[0]) as $c | ($o.extensions["com.openai"].interface) as $i |
+  [ (["version","description","author","homepage","repository","license","keywords"][] as $k
+       | select($o[$k] != $c[$k]) | $k),
+    (if $i.supportURL != $c.supportUrl then "supportURL" else empty end),
+    (if $i.privacyPolicyURL != $c.privacyPolicyUrl then "privacyPolicyURL" else empty end),
+    (if $i.termsOfServiceURL != $c.termsOfServiceUrl then "termsOfServiceURL" else empty end) ]
+  | if length == 0 then "in sync" else "differs: \(join(", "))" end'
+```
+
+### Building the ChatGPT ZIP
+
+From the repo root:
+
+```sh
+grep -q REPLACE_WITH_DEMO_VIDEO_URL plugin.json && { echo "Set review.demo_recording_url in plugin.json first"; exit 1; }
+rm -f ../automate-it-chatgpt-plugin.zip
+zip -r -X ../automate-it-chatgpt-plugin.zip plugin.json mcp.json skills assets LICENSE -x '*.DS_Store'
+```
+
+The first line refuses to build while the demo video URL is still a placeholder. Skip it only to build a preview for the dashboard's automated checks.
+
+The ZIP leaves out:
+
+- `README.md`: it mentions the Free Trial, and the ChatGPT guidelines forbid promoting trials.
+- `.claude-plugin/` and `.mcp.json`: with them in, the upload would hold two manifests and two MCP configs.
 
 ## Links
 
