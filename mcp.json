@@ -12,7 +12,8 @@
               "mode": "dcr"
             },
             "authorizationUrl": "https://clerk.automate.it.com/oauth/authorize",
-            "tokenUrl": "https://clerk.automate.it.com/oauth/token"
+            "tokenUrl": "https://clerk.automate.it.com/oauth/token",
+            "registrationUrl": "https://clerk.automate.it.com/oauth/register"
           }
         }
       }
