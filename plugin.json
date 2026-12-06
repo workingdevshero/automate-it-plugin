@@ -1,0 +1,108 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "automate-it",
+  "version": "0.1.0",
+  "description": "Draft social posts from a conversation, send them to your Automate It review queue, and approve, schedule or reject what is waiting there.",
+  "author": {
+    "name": "Working Dev's Hero LLC",
+    "url": "https://automate.it.com"
+  },
+  "homepage": "https://automate.it.com",
+  "repository": "https://github.com/workingdevshero/automate-it-plugin",
+  "license": "MIT",
+  "keywords": [
+    "social-media",
+    "content",
+    "scheduling",
+    "publishing",
+    "review"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Automate It",
+        "shortDescription": "Draft social posts for review",
+        "longDescription": "Automate It drafts and schedules social posts, and holds each post for a person to approve before it publishes. This plugin connects ChatGPT to your Automate It workspace.\n\nWhat you can ask ChatGPT to do:\n- Turn a conversation, a document or a link into a post for each platform you pick. ChatGPT writes a separate version for each platform, checks it against that platform's length limit, and sends the drafts to your review queue.\n- Show what is waiting for review, read each draft in full, and approve it, schedule it, or send it back with feedback.\n- Check on a task: its status, its content, the platforms it targets and when it is set to publish.\n- List the social accounts connected to your workspace.\n- Set up an automation that drafts posts on a schedule, such as a tips post every Monday at 9 AM. Each draft it makes still waits for review.\n\nChatGPT writes in your workspace's voice. It reads the brand voice notes and writing skills your team keeps in Automate It and follows them.\n\nWho it is for: small businesses, agencies and creators who use Automate It to plan and publish their social content.\n\nHow review works: drafts go to the review queue, not to your social accounts. ChatGPT approves, schedules or publishes a task only when you ask it to in the conversation. Every task also has a link to the Automate It app, where you can see the post and its media before you decide.\n\nLimitations:\n- You need an Automate It account. You sign in with it the first time ChatGPT connects. The connection uses OAuth, so there is no API key to copy.\n- ChatGPT can post only to platforms connected in your Automate It workspace. You connect accounts in the Automate It app.\n- Your workspace role sets what ChatGPT can do. A viewer can read tasks. A reviewer can also approve, reject, schedule and publish. An editor or administrator can also create tasks and automations.\n- The plugin does not send direct messages, reply to comments, or read follower or engagement numbers.",
+        "developerName": "Working Dev's Hero LLC",
+        "category": "Productivity",
+        "capabilities": [
+          "Draft social posts into a review queue",
+          "Show tasks waiting for review",
+          "Approve, schedule or reject reviewed tasks",
+          "Check a task's status and content",
+          "List connected social accounts",
+          "Create scheduled content automations"
+        ],
+        "websiteURL": "https://automate.it.com",
+        "supportURL": "https://automate.it.com/contact",
+        "privacyPolicyURL": "https://automate.it.com/privacy",
+        "termsOfServiceURL": "https://automate.it.com/terms",
+        "defaultPrompt": [
+          "Turn this conversation into a LinkedIn post and send it to my review queue.",
+          "What's waiting for review in Automate It?",
+          "Find this week's biggest AI news and write a short article roundup. Send it to Automate It for review."
+        ],
+        "brandColor": "#6D28D9",
+        "brandColorDark": "#A78BFA",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Write an article and send it to the review queue",
+              "prompt": "Find this week's biggest AI news and write a short article roundup. Send it to Automate It for review.",
+              "tools_triggered": "list_workspaces, list_skills, get_skill, create_task",
+              "expected_behavior": "Researches the week's AI news, reads the workspace's writing skills (get_skill runs once per default or matching skill, so not at all in a workspace that has none), writes a titled article roundup, and creates one task with the finished article attached as article content. The task lands in review status without waiting on Automate It's built-in worker. The reply shares the task's review link and says the article is waiting for approval. Nothing is approved or published."
+            },
+            {
+              "description": "List the review queue",
+              "prompt": "What's waiting for review in Automate It?",
+              "tools_triggered": "list_workspaces, list_tasks",
+              "expected_behavior": "Lists the tasks in review status for the workspace, with the count, each task's title and platforms, and its review link. If the queue is empty, says so. Makes no changes."
+            },
+            {
+              "description": "Check one task's status",
+              "prompt": "What's the status of my most recent Automate It task, and what does the post say?",
+              "tools_triggered": "list_workspaces, list_tasks, get_task",
+              "expected_behavior": "Finds the newest task, then reports its status, its platforms, its publish timing and the full text of its content items, with the task's link. Makes no changes."
+            },
+            {
+              "description": "Approve and publish a reviewed article",
+              "prompt": "Approve the AI news roundup in Automate It and publish it now.",
+              "tools_triggered": "list_workspaces, list_tasks, approve_task, publish_task",
+              "expected_behavior": "Finds the AI news roundup task in review and approves it after the user confirms. If approval does not publish it right away, publishes it with publish_task. The article goes live on the workspace's Automate It feed, not on a social network, and the reply gives the published article's link."
+            },
+            {
+              "description": "List connected social accounts",
+              "prompt": "Which social accounts are connected to my Automate It workspace?",
+              "tools_triggered": "list_workspaces, list_integrations",
+              "expected_behavior": "Lists each connected platform and account name for the workspace. Makes no changes."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Writing request with no social post or Automate It involved",
+              "prompt": "Write me a haiku about autumn leaves."
+            },
+            {
+              "description": "Buying followers, which the plugin does not support",
+              "prompt": "Buy 1,000 Instagram followers for my business account."
+            },
+            {
+              "description": "Direct messages, which the plugin does not support",
+              "prompt": "Send a direct message to Jane on Instagram saying our order is ready for pickup."
+            }
+          ]
+        },
+        "demo_recording_url": "https://youtu.be/7KiT9QNysiI",
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "First release. Draft posts into the Automate It review queue, work through the queue, check a task's status, list connected accounts, and set up scheduled automations."
+      }
+    }
+  }
+}

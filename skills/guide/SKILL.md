@@ -11,7 +11,7 @@ Automate It holds social content for a person to review, then publishes approved
 
 1. Call `list_workspaces`. If the user belongs to several workspaces and has not named one, ask which. Each workspace carries `memory` entries, such as brand voice and house style. Apply them to everything you write there.
 2. Call `list_integrations` before naming platforms. Only connected platforms publish. If the user asks for a platform that is not connected, say so and name the connected ones.
-3. Call `list_skills`, then `get_skill` for each skill marked `isDefault` and each skill whose name or description matches the request (a client, a show, a product line). A workspace skill is the team's own writing instructions. Follow its instructions and its memory entries.
+3. Before you write anything (post content, or a brief for a task or an automation), call `list_skills`, then `get_skill` for each skill marked `isDefault` and each skill whose name or description matches the request (a client, a show, a product line). A workspace skill is the team's own writing instructions. Follow its instructions and its memory entries.
 
 ## Two ways to fill a task
 
