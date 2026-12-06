@@ -79,12 +79,15 @@ jq -n --slurpfile o plugin.json --slurpfile c .claude-plugin/plugin.json '
 From the repo root:
 
 ```sh
-grep -q REPLACE_WITH_DEMO_VIDEO_URL plugin.json && { echo "Set review.demo_recording_url in plugin.json first"; exit 1; }
-rm -f ../automate-it-chatgpt-plugin.zip
-zip -r -X ../automate-it-chatgpt-plugin.zip plugin.json mcp.json skills assets LICENSE -x '*.DS_Store'
+if grep -q REPLACE_WITH_DEMO_VIDEO_URL plugin.json; then
+  echo "Set review.demo_recording_url in plugin.json first"
+else
+  rm -f ../automate-it-chatgpt-plugin.zip &&
+  zip -r -X ../automate-it-chatgpt-plugin.zip plugin.json mcp.json skills assets LICENSE -x '*.DS_Store'
+fi
 ```
 
-The first line refuses to build while the demo video URL is still a placeholder. Skip it only to build a preview for the dashboard's automated checks.
+The check refuses to build while the demo video URL is still a placeholder. It doesn't use `exit`, so pasting it into a terminal won't close the shell. To build a preview for the dashboard's automated checks, run only the `rm` and `zip` lines.
 
 The ZIP leaves out:
 
