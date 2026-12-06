@@ -40,7 +40,7 @@
         "defaultPrompt": [
           "Turn this conversation into a LinkedIn post and send it to my review queue.",
           "What's waiting for review in Automate It?",
-          "Set up a tips post every Monday at 9 AM for my connected accounts."
+          "Find this week's biggest AI news and write a short article roundup. Send it to Automate It for review."
         ],
         "brandColor": "#6D28D9",
         "brandColorDark": "#A78BFA",
