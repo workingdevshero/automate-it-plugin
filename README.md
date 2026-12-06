@@ -1,4 +1,4 @@
-# Automate It for Claude
+# Automate It for Claude and ChatGPT
 
 Tell Claude "post about what we just shipped" and a draft for each platform you pick lands in your Automate It review queue, written to your workspace's house style and waiting for your approval.
 
@@ -39,11 +39,23 @@ claude --plugin-dir ./automate-it-plugin
 
 ## What the plugin runs and sends
 
-The plugin contains no scripts, hooks or executables. Its files are the manifest, an icon, this README, a license, three skill files and the connector entry.
+The plugin contains no scripts, hooks or executables. Its files are two manifests (one for Claude, one for ChatGPT), two connector entries pointing at the same server, an icon, this README, a license and three skill files.
 
 The connector sends requests to `https://api.automate.it.com/mcp`, signed in as you. Claude can do what your workspace role allows: read tasks, content, files and connected platforms, create and edit tasks and content, and approve, schedule and publish when your role permits it. The skills tell Claude to approve, schedule or publish only when you ask.
 
 Text you ask Claude to post is sent to Automate It as task content. When you attach a file, Claude uploads it to your workspace's storage through an upload link that Automate It issues.
+
+## ChatGPT
+
+The same three skills and the same connector make up the ChatGPT plugin. ChatGPT reads the root `plugin.json` and `mcp.json` (the [Agent Plugins](https://agent-plugins.org) format); Claude reads `.claude-plugin/plugin.json` and `.mcp.json`. Both point at the `skills/` folder, so there is one copy of each skill.
+
+| File | Read by |
+|---|---|
+| `.claude-plugin/plugin.json`, `.mcp.json` | Claude |
+| `plugin.json`, `mcp.json`, `assets/icon.png` | ChatGPT |
+| `skills/` | Both |
+
+The ChatGPT connector signs in with OAuth through dynamic client registration, so the package holds no client ID or secret.
 
 ## Links
 
