@@ -51,10 +51,10 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Draft a post and send it to the review queue",
-              "prompt": "Write a short post announcing that we are now open on Saturdays, for each of my connected accounts, and send it to my Automate It review queue.",
-              "tools_triggered": "list_workspaces, list_integrations, list_skills, get_skill, get_platform_limit, create_task",
-              "expected_behavior": "Finds the workspace and its connected platforms, reads the workspace's writing skills (get_skill runs once per default or matching skill, so not at all in a workspace that has none), writes one version of the post per connected platform within each platform's length limit, and creates one task with that content. The task lands in review status. The reply shares the task's review link and says the post is waiting for approval. Nothing is approved or published."
+              "description": "Write an article and send it to the review queue",
+              "prompt": "Find this week's biggest AI news and write a short article roundup. Send it to Automate It for review.",
+              "tools_triggered": "list_workspaces, list_skills, get_skill, create_task",
+              "expected_behavior": "Researches the week's AI news, reads the workspace's writing skills (get_skill runs once per default or matching skill, so not at all in a workspace that has none), writes a titled article roundup, and creates one task with the finished article attached as article content. The task lands in review status without waiting on Automate It's built-in worker. The reply shares the task's review link and says the article is waiting for approval. Nothing is approved or published."
             },
             {
               "description": "List the review queue",
@@ -69,16 +69,16 @@
               "expected_behavior": "Finds the newest task, then reports its status, its platforms, its publish timing and the full text of its content items, with the task's link. Makes no changes."
             },
             {
+              "description": "Approve and publish a reviewed article",
+              "prompt": "Approve the AI news roundup in Automate It and publish it now.",
+              "tools_triggered": "list_workspaces, list_tasks, approve_task, publish_task",
+              "expected_behavior": "Finds the AI news roundup task in review and approves it after the user confirms. If approval does not publish it right away, publishes it with publish_task. The article goes live on the workspace's Automate It feed, not on a social network, and the reply gives the published article's link."
+            },
+            {
               "description": "List connected social accounts",
               "prompt": "Which social accounts are connected to my Automate It workspace?",
               "tools_triggered": "list_workspaces, list_integrations",
               "expected_behavior": "Lists each connected platform and account name for the workspace. Makes no changes."
-            },
-            {
-              "description": "Create a scheduled automation",
-              "prompt": "Set up an Automate It automation that drafts a weekly tips post every Monday at 9 AM for my connected accounts, and keep it waiting for my review.",
-              "tools_triggered": "list_workspaces, list_integrations, list_skills, get_skill, create_automation",
-              "expected_behavior": "Reads the workspace's writing skills (get_skill runs once per default or matching skill, so not at all in a workspace that has none), then creates an automation with a cron schedule of Mondays at 9:00 AM workspace time, the connected platforms, and review required. The reply gives the automation's name and schedule and says each draft will wait for review. No post is published."
             }
           ],
           "negative": [
