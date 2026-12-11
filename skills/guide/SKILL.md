@@ -44,7 +44,7 @@ Create one task per distinct piece of content. A task that is slow to clear revi
 
 - A person decides what gets published. Call `approve_task`, `schedule_task` or `publish_task` only when the user asks for that action on that task in this conversation.
 - Leave `requiresReview` unset. Set it to `false` only when the user explicitly asks to skip review.
-- When you mention a task, give the `url` field from the tool result, or `reviewUrl` while the task is in review. Never build an Automate It link yourself.
+- When you mention a task, give the `url` field from the tool result. It opens the review page while the task is in review, and the task's own page otherwise. Never build an Automate It link yourself.
 - After a task is published, `get_task` returns `publishResults`. Report each `postUrl` to the user.
 
 ## Publish timing

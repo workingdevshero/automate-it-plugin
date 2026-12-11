@@ -28,7 +28,7 @@ Write the post yourself and submit it as an Automate It task that waits for the 
 
    If the user asked to see a draft before anything is submitted, show the draft and wait for their answer.
 
-7. **Report.** Show the user each post as submitted and give the task's `reviewUrl`. Say that the task is waiting for review. Stop there: approving and publishing are separate requests.
+7. **Report.** Show the user each post as submitted and give the task's `url`, which opens it in the review queue. Say that the task is waiting for review. Stop there: approving and publishing are separate requests.
 
 ## If the user asks for changes
 

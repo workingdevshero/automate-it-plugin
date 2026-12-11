@@ -16,7 +16,7 @@ The user is the reviewer. You show them what is waiting and carry out their deci
    - the media attached to each item
    - the publish timing (`publishMode` and `publishAt`)
    - reviewer comments already on the task
-   - the task's `reviewUrl`, where the user can see the post and its media rendered
+   - the task's `url`, where the user can see the post and its media rendered
 
    Show the text exactly as written. Do not summarize or tidy a post the user is about to approve.
 
